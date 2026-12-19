@@ -1,0 +1,649 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Engagement Calculator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm shadow-indigo-200">
+                    <!-- Pulse / Analytics Icon -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">Engagement Calculator</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Measure social media performance &amp; audience resonance</p>
+                </div>
+            </div>
+
+            <!-- Quick Sample Data Button -->
+            <button id="sampleBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 active:scale-95 transition-all duration-150 border border-indigo-100">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+                </svg>
+                <span>Load Sample</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- Left Column: Input Form Card -->
+            <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div class="mb-5">
+                    <h2 class="text-lg font-bold text-slate-900">Account &amp; Post Metrics</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">Enter your audience size and interaction counts below.</p>
+                </div>
+
+                <!-- Error Message Container -->
+                <div id="errorBox" class="hidden mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-2.5 text-rose-700 text-sm transition-all">
+                    <svg class="w-5 h-5 shrink-0 mt-0.5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                    </svg>
+                    <span id="errorText" class="font-medium">Followers must be greater than zero.</span>
+                </div>
+
+                <form id="calculatorForm" class="space-y-4" novalidate>
+                    <!-- Total Followers -->
+                    <div>
+                        <label for="followers" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Total Followers <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <!-- Users Icon -->
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                                </svg>
+                            </div>
+                            <input
+                                type="number"
+                                id="followers"
+                                name="followers"
+                                min="1"
+                                step="1"
+                                placeholder="e.g., 25000"
+                                class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm sm:text-base font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="pt-1 pb-0.5 flex items-center gap-3">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Interactions</span>
+                        <div class="h-px bg-slate-200 flex-1"></div>
+                    </div>
+
+                    <!-- Total Likes -->
+                    <div>
+                        <label for="likes" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Total Likes
+                        </label>
+                        <div class="relative">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 pl-3.5 flex items-center text-rose-500">
+                                <!-- Heart Icon -->
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                                </svg>
+                            </div>
+                            <input
+                                type="number"
+                                id="likes"
+                                name="likes"
+                                min="0"
+                                step="1"
+                                placeholder="e.g., 1250"
+                                class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm sm:text-base font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 transition-all"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Total Comments -->
+                    <div>
+                        <label for="comments" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Total Comments
+                        </label>
+                        <div class="relative">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 pl-3.5 flex items-center text-indigo-500">
+                                <!-- Chat Bubble Icon -->
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.923 1.785A5.969 5.969 0 006 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337z" />
+                                </svg>
+                            </div>
+                            <input
+                                type="number"
+                                id="comments"
+                                name="comments"
+                                min="0"
+                                step="1"
+                                placeholder="e.g., 180"
+                                class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm sm:text-base font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Total Shares -->
+                    <div>
+                        <label for="shares" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                            Total Shares
+                        </label>
+                        <div class="relative">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 pl-3.5 flex items-center text-emerald-500">
+                                <!-- Share Icon -->
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+                                </svg>
+                            </div>
+                            <input
+                                type="number"
+                                id="shares"
+                                name="shares"
+                                min="0"
+                                step="1"
+                                placeholder="e.g., 95"
+                                class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-slate-900 placeholder-slate-400 text-sm sm:text-base font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 transition-all"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                        <button
+                            type="button" id="calcBtn"
+                            class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-sm shadow-indigo-200 transition-all duration-150"
+                        >
+                            <span>Calculate Engagement</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </button>
+                        <button
+                            id="resetBtn"
+                            type="button"
+                            class="sm:w-auto px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-700 font-semibold text-sm sm:text-base transition-all duration-150"
+                        >
+                            Reset
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Column: Results & Visual Analytics Dashboard -->
+            <section class="lg:col-span-7 space-y-6">
+
+                <!-- Empty State (Shown before first calculation) -->
+                <div id="emptyState" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-8 sm:p-12 text-center flex flex-col items-center justify-center min-h-[420px]">
+                    <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Ready to Analyze</h3>
+                    <p class="text-sm text-slate-500 max-w-sm mt-1.5 leading-relaxed">
+                        Enter your follower count and post interactions on the left, then click <span class="font-semibold text-slate-700">Calculate Engagement</span> to view your rate, breakdown, and benchmark tier.
+                    </p>
+                    <button id="emptySampleBtn" type="button" class="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition-colors">
+                        Try with Sample Data
+                    </button>
+                </div>
+
+                <!-- Results State (Hidden initially) -->
+                <div id="resultsContainer" class="hidden space-y-6">
+
+                    <!-- Primary KPI Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                        <!-- Total Engagement Card -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Engagement</span>
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                                    </svg>
+                                </span>
+                            </div>
+                            <div id="totalEngagementDisplay" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">0</div>
+                            <p class="text-xs text-slate-500 mt-2">Likes + Comments + Shares</p>
+                        </div>
+
+                        <!-- Engagement Rate Card -->
+                        <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl shadow-md shadow-indigo-200/60 p-5 sm:p-6 text-white relative overflow-hidden">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-100">Engagement Rate</span>
+                                <span id="rateBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white/20 text-white backdrop-blur-sm">
+                                    —
+                                </span>
+                            </div>
+                            <div id="engagementRateDisplay" class="text-3xl sm:text-4xl font-extrabold tracking-tight">0.00%</div>
+                            <p id="followersSummary" class="text-xs text-indigo-100/90 mt-2">Based on 0 followers</p>
+                        </div>
+                    </div>
+
+                    <!-- Benchmark Indicator Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Performance Benchmark</h3>
+                                <p id="benchmarkDescription" class="text-xs sm:text-sm text-slate-500 mt-0.5">How your engagement rate compares to typical social averages.</p>
+                            </div>
+                            <button id="copyBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                </svg>
+                                <span id="copyBtnText">Copy Summary</span>
+                            </button>
+                        </div>
+
+                        <!-- 4-Tier Benchmark Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <div id="tier-low" class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 transition-all duration-200">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                    <span class="text-xs font-bold text-slate-700">Low</span>
+                                </div>
+                                <p class="text-xs text-slate-500">&lt; 1%</p>
+                            </div>
+                            <div id="tier-good" class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 transition-all duration-200">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                                    <span class="text-xs font-bold text-slate-700">Good</span>
+                                </div>
+                                <p class="text-xs text-slate-500">1% – 3%</p>
+                            </div>
+                            <div id="tier-high" class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 transition-all duration-200">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                    <span class="text-xs font-bold text-slate-700">High</span>
+                                </div>
+                                <p class="text-xs text-slate-500">3% – 6%</p>
+                            </div>
+                            <div id="tier-viral" class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 transition-all duration-200">
+                                <div class="flex items-center gap-1.5 mb-1">
+                                    <span class="w-2 h-2 rounded-full bg-violet-500"></span>
+                                    <span class="text-xs font-bold text-slate-700">Viral</span>
+                                </div>
+                                <p class="text-xs text-slate-500">&gt; 6%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Engagement Breakdown Card -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Interaction Breakdown</h3>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Percentage share of Likes, Comments, and Shares</p>
+                            </div>
+                        </div>
+
+                        <!-- Stacked Horizontal Progress Bar -->
+                        <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden flex mb-5" role="img" aria-label="Engagement breakdown bar">
+                            <div id="barLikes" class="bg-rose-500 h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                            <div id="barComments" class="bg-indigo-500 h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                            <div id="barShares" class="bg-emerald-500 h-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                        </div>
+
+                        <!-- Zero Engagement Notice -->
+                        <p id="zeroBreakdownNote" class="hidden text-xs text-slate-500 text-center py-2">
+                            No interactions recorded yet (0 Likes, 0 Comments, 0 Shares).
+                        </p>
+
+                        <!-- Breakdown Legend Cards -->
+                        <div id="breakdownGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- Likes -->
+                            <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100 flex sm:flex-col justify-between sm:justify-start gap-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                    <span class="text-xs font-semibold text-slate-600">Likes</span>
+                                </div>
+                                <div class="flex items-baseline gap-2 sm:mt-1.5">
+                                    <span id="likesPct" class="text-lg font-bold text-slate-900">0%</span>
+                                    <span id="likesCount" class="text-xs font-medium text-slate-500">(0)</span>
+                                </div>
+                            </div>
+
+                            <!-- Comments -->
+                            <div class="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 flex sm:flex-col justify-between sm:justify-start gap-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                                    <span class="text-xs font-semibold text-slate-600">Comments</span>
+                                </div>
+                                <div class="flex items-baseline gap-2 sm:mt-1.5">
+                                    <span id="commentsPct" class="text-lg font-bold text-slate-900">0%</span>
+                                    <span id="commentsCount" class="text-xs font-medium text-slate-500">(0)</span>
+                                </div>
+                            </div>
+
+                            <!-- Shares -->
+                            <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100 flex sm:flex-col justify-between sm:justify-start gap-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                    <span class="text-xs font-semibold text-slate-600">Shares</span>
+                                </div>
+                                <div class="flex items-baseline gap-2 sm:mt-1.5">
+                                    <span id="sharesPct" class="text-lg font-bold text-slate-900">0%</span>
+                                    <span id="sharesCount" class="text-xs font-medium text-slate-500">(0)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 text-center text-xs text-slate-400 border-t border-slate-200/60 mt-auto">
+        Formula: <span class="font-mono text-slate-500">Engagement Rate = ((Likes + Comments + Shares) / Followers) × 100</span>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        (function () {
+            // DOM Elements
+            const form = document.getElementById('calculatorForm');
+            const followersInput = document.getElementById('followers');
+            const likesInput = document.getElementById('likes');
+            const commentsInput = document.getElementById('comments');
+            const sharesInput = document.getElementById('shares');
+
+            const errorBox = document.getElementById('errorBox');
+            const errorText = document.getElementById('errorText');
+
+            const emptyState = document.getElementById('emptyState');
+            const resultsContainer = document.getElementById('resultsContainer');
+
+            const totalEngagementDisplay = document.getElementById('totalEngagementDisplay');
+            const engagementRateDisplay = document.getElementById('engagementRateDisplay');
+            const followersSummary = document.getElementById('followersSummary');
+            const rateBadge = document.getElementById('rateBadge');
+            const benchmarkDescription = document.getElementById('benchmarkDescription');
+
+            const barLikes = document.getElementById('barLikes');
+            const barComments = document.getElementById('barComments');
+            const barShares = document.getElementById('barShares');
+            const zeroBreakdownNote = document.getElementById('zeroBreakdownNote');
+            const breakdownGrid = document.getElementById('breakdownGrid');
+
+            const likesPct = document.getElementById('likesPct');
+            const commentsPct = document.getElementById('commentsPct');
+            const sharesPct = document.getElementById('sharesPct');
+            const likesCount = document.getElementById('likesCount');
+            const commentsCount = document.getElementById('commentsCount');
+            const sharesCount = document.getElementById('sharesCount');
+
+            const sampleBtn = document.getElementById('sampleBtn');
+            const emptySampleBtn = document.getElementById('emptySampleBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const copyBtnText = document.getElementById('copyBtnText');
+
+            // Benchmark Tier Elements
+            const tiers = {
+                low: document.getElementById('tier-low'),
+                good: document.getElementById('tier-good'),
+                high: document.getElementById('tier-high'),
+                viral: document.getElementById('tier-viral')
+            };
+
+            // Store latest results for copying
+            let latestSummary = '';
+
+            /**
+             * Format a number with commas (e.g., 12500 -> "12,500")
+             */
+            function formatNumber(num) {
+                return new Intl.NumberFormat('en-US').format(num);
+            }
+
+            /**
+             * Show validation error banner
+             */
+            function showError(message) {
+                errorText.textContent = message;
+                errorBox.classList.remove('hidden');
+            }
+
+            /**
+             * Hide validation error banner
+             */
+            function hideError() {
+                errorBox.classList.add('hidden');
+            }
+
+            /**
+             * Prevent negative numbers from being typed into Likes, Comments, and Shares
+             */
+            [likesInput, commentsInput, sharesInput].forEach((input) => {
+                input.addEventListener('input', () => {
+                    if (input.value !== '' && Number(input.value) < 0) {
+                        input.value = 0;
+                    }
+                    hideError();
+                });
+            });
+
+            followersInput.addEventListener('input', hideError);
+
+            /**
+             * Highlight the active engagement benchmark tier
+             */
+            function updateBenchmark(rate) {
+                // Reset all tier styles
+                Object.values(tiers).forEach((el) => {
+                    el.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50/70 transition-all duration-200 opacity-60';
+                });
+
+                let label = '';
+                let desc = '';
+
+                if (rate < 1) {
+                    label = 'Low';
+                    desc = 'Below 1% — Consider testing new content formats, hooks, or posting times.';
+                    tiers.low.className = 'p-3 rounded-xl border-2 border-amber-400 bg-amber-50 shadow-sm transition-all duration-200';
+                } else if (rate < 3) {
+                    label = 'Good';
+                    desc = '1% to 3% — Solid, healthy engagement in line with industry averages.';
+                    tiers.good.className = 'p-3 rounded-xl border-2 border-sky-400 bg-sky-50 shadow-sm transition-all duration-200';
+                } else if (rate <= 6) {
+                    label = 'High';
+                    desc = '3% to 6% — Strong audience connection and above-average resonance.';
+                    tiers.high.className = 'p-3 rounded-xl border-2 border-emerald-400 bg-emerald-50 shadow-sm transition-all duration-200';
+                } else {
+                    label = 'Viral';
+                    desc = 'Above 6% — Exceptional performance! Your content is driving high interaction.';
+                    tiers.viral.className = 'p-3 rounded-xl border-2 border-violet-500 bg-violet-50 shadow-sm transition-all duration-200';
+                }
+
+                rateBadge.textContent = label;
+                benchmarkDescription.textContent = desc;
+                return label;
+            }
+
+            /**
+             * Core Calculation Logic (Matches Python specification)
+             */
+            function calculateEngagement(event) {
+                if (event) event.preventDefault();
+
+                try {
+                    const followersRaw = followersInput.value.trim();
+                    const followers = followersRaw === '' ? 0 : parseInt(followersRaw, 10);
+
+                    // Validation: Followers must be greater than zero
+                    if (isNaN(followers) || followers <= 0) {
+                        showError('Followers must be greater than zero.');
+                        followersInput.focus();
+                        return;
+                    }
+
+                    // Parse interactions (default empty fields to 0)
+                    const likes = likesInput.value.trim() === '' ? 0 : parseInt(likesInput.value, 10);
+                    const comments = commentsInput.value.trim() === '' ? 0 : parseInt(commentsInput.value, 10);
+                    const shares = sharesInput.value.trim() === '' ? 0 : parseInt(sharesInput.value, 10);
+
+                    // Prevent negative numbers for likes, comments, and shares
+                    if (likes < 0 || comments < 0 || shares < 0 || isNaN(likes) || isNaN(comments) || isNaN(shares)) {
+                        showError('Likes, comments, and shares cannot be negative.');
+                        return;
+                    }
+
+                    hideError();
+
+                    // Calculations
+                    const totalEngagement = likes + comments + shares;
+                    const engagementRate = (totalEngagement / followers) * 100;
+
+                    // Update KPI Cards
+                    totalEngagementDisplay.textContent = formatNumber(totalEngagement);
+                    engagementRateDisplay.textContent = engagementRate.toFixed(2) + '%';
+                    followersSummary.textContent = `Based on ${formatNumber(followers)} followers`;
+
+                    // Update Benchmark Indicator
+                    const tierLabel = updateBenchmark(engagementRate);
+
+                    // Update Breakdown Bar & Percentages
+                    if (totalEngagement > 0) {
+                        const lPct = (likes / totalEngagement) * 100;
+                        const cPct = (comments / totalEngagement) * 100;
+                        const sPct = (shares / totalEngagement) * 100;
+
+                        barLikes.style.width = lPct.toFixed(2) + '%';
+                        barComments.style.width = cPct.toFixed(2) + '%';
+                        barShares.style.width = sPct.toFixed(2) + '%';
+
+                        likesPct.textContent = lPct.toFixed(1) + '%';
+                        commentsPct.textContent = cPct.toFixed(1) + '%';
+                        sharesPct.textContent = sPct.toFixed(1) + '%';
+
+                        zeroBreakdownNote.classList.add('hidden');
+                        breakdownGrid.classList.remove('opacity-50');
+                    } else {
+                        barLikes.style.width = '0%';
+                        barComments.style.width = '0%';
+                        barShares.style.width = '0%';
+
+                        likesPct.textContent = '0%';
+                        commentsPct.textContent = '0%';
+                        sharesPct.textContent = '0%';
+
+                        zeroBreakdownNote.classList.remove('hidden');
+                        breakdownGrid.classList.add('opacity-50');
+                    }
+
+                    likesCount.textContent = `(${formatNumber(likes)})`;
+                    commentsCount.textContent = `(${formatNumber(comments)})`;
+                    sharesCount.textContent = `(${formatNumber(shares)})`;
+
+                    // Prepare copyable summary
+                    latestSummary = [
+                        'SOCIAL MEDIA ENGAGEMENT RESULTS',
+                        '-------------------------------',
+                        `Followers: ${formatNumber(followers)}`,
+                        `Likes: ${formatNumber(likes)} | Comments: ${formatNumber(comments)} | Shares: ${formatNumber(shares)}`,
+                        `Total Engagement: ${formatNumber(totalEngagement)}`,
+                        `Engagement Rate: ${engagementRate.toFixed(2)}% (${tierLabel})`
+                    ].join('\n');
+
+                    // Reveal results dashboard
+                    emptyState.classList.add('hidden');
+                    resultsContainer.classList.remove('hidden');
+                } catch (err) {
+                    showError('An unexpected error occurred while calculating. Please check your inputs.');
+                }
+            }
+
+            /**
+             * Load sample data and calculate immediately
+             */
+            function loadSampleData() {
+                followersInput.value = 25400;
+                likesInput.value = 1120;
+                commentsInput.value = 185;
+                sharesInput.value = 94;
+                calculateEngagement();
+            }
+
+            /**
+             * Reset all inputs and return to empty state
+             */
+            function resetCalculator() {
+                form.reset();
+                hideError();
+                resultsContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                latestSummary = '';
+                followersInput.focus();
+            }
+
+            /**
+             * Copy results summary using document.execCommand('copy')
+             */
+            function copySummary() {
+                if (!latestSummary) return;
+
+                const textarea = document.createElement('textarea');
+                textarea.value = latestSummary;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+
+                try {
+                    document.execCommand('copy');
+                    copyBtnText.textContent = 'Copied!';
+                    setTimeout(() => {
+                        copyBtnText.textContent = 'Copy Summary';
+                    }, 2000);
+                } catch (err) {
+                    copyBtnText.textContent = 'Copy Failed';
+                    setTimeout(() => {
+                        copyBtnText.textContent = 'Copy Summary';
+                    }, 2000);
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            }
+
+            // Event Listeners
+            form.addEventListener('submit', calculateEngagement);
+            document.getElementById('calcBtn').addEventListener('click', calculateEngagement);
+            form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') calculateEngagement(e); });
+            sampleBtn.addEventListener('click', loadSampleData);
+            emptySampleBtn.addEventListener('click', loadSampleData);
+            resetBtn.addEventListener('click', resetCalculator);
+            copyBtn.addEventListener('click', copySummary);
+        })();
+    </script>
+</body>
+</html>
+</body></html>
